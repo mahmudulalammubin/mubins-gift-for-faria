@@ -1,159 +1,241 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
   <meta name="theme-color" content="#7c3aed" />
   <title>Mubin's Gift for Faria</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
-    :root { --bg: #f4f2ff; --card: #ffffff; --text: #1e1b4b; --muted: #64748b; --primary: #7c3aed; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
-    header { position: sticky; top: 0; z-index: 50; background: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; }
-    .brand { font-weight: 800; font-size: 1rem; color: #7c3aed; }
-    .btn-sm { border: none; padding: 6px 10px; border-radius: 16px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-    .status-bar { background: #ede9fe; color: #5b21b6; font-size: 0.76rem; text-align: center; padding: 6px; }
-    .page { display: none; padding: 16px; max-width: 600px; margin: 0 auto; }
-    .page.active { display: block; }
-    .hero { background: linear-gradient(135deg, #7c3aed, #db2777); color: #fff; padding: 20px; border-radius: 20px; margin-bottom: 14px; }
-    .card { background: #fff; border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
-    .card h2 { font-size: 1rem; margin-bottom: 10px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .stat-box { padding: 14px; border-radius: 16px; color: #fff; }
-    .stat-num { font-size: 1.4rem; font-weight: 800; }
-    input, select, textarea { width: 100%; padding: 11px; border: 1.5px solid #e2e8f0; border-radius: 12px; font-size: 0.9rem; margin-bottom: 10px; }
-    .btn-primary { width: 100%; padding: 12px; border: none; border-radius: 12px; background: #7c3aed; color: #fff; font-weight: 700; }
-    .btn-row { display: flex; gap: 6px; margin-bottom: 10px; }
-    .btn-row button { flex: 1; padding: 10px; border: none; border-radius: 10px; color: #fff; font-weight: 600; font-size: 0.82rem; }
-    .item { display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #f8fafc; border-radius: 10px; margin-bottom: 8px; border-left: 4px solid #7c3aed; }
-    .item.done span { text-decoration: line-through; color: #94a3b8; }
-    #chatMessages { height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: #f8fafc; border-radius: 12px; margin-bottom: 10px; }
-    .msg { padding: 10px; border-radius: 12px; max-width: 85%; font-size: 0.88rem; white-space: pre-wrap; }
-    .msg.user { align-self: flex-end; background: #7c3aed; color: #fff; }
-    .msg.bot { align-self: flex-start; background: #fff; border: 1px solid #e2e8f0; }
-    #ytOutput { background: #f8fafc; padding: 12px; border-radius: 12px; font-size: 0.88rem; white-space: pre-wrap; min-height: 70px; border: 1px dashed #cbd5e1; }
-    nav.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; padding: 8px 0 12px; border-top: 1px solid #e2e8f0; }
-    .nav-item { border: none; background: none; flex: 1; display: flex; flex-direction: column; align-items: center; font-size: 0.7rem; color: #64748b; font-weight: 600; }
-    .nav-item.active { color: #7c3aed; }
+    :root { --p:#7c3aed; --bg:#f4f2ff; --card:#ffffff; --txt:#1e1b4b; --mut:#64748b; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
+    body { background:var(--bg); color:var(--txt); padding-bottom:84px; }
+    header { position:sticky; top:0; z-index:20; background:#fff; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 10px rgba(0,0,0,.05); }
+    .brand { font-weight:800; color:var(--p); font-size:17px; }
+    .top-btns { display:flex; gap:8px; }
+    button { border:none; border-radius:20px; padding:7px 13px; font-weight:600; cursor:pointer; font-size:13px; }
+    .btn-lang { background:#ede9fe; color:var(--p); }
+    .btn-login { background:var(--p); color:#fff; }
+    .status { text-align:center; font-size:12px; color:var(--mut); padding:8px; background:#ede9fe66; }
+    main { padding:14px; max-width:600px; margin:0 auto; }
+    .page { display:none; }
+    .page.active { display:block; }
+    .hero { background:linear-gradient(135deg,#7c3aed,#ec4899); color:#fff; padding:20px; border-radius:20px; margin-bottom:14px; }
+    .hero h2 { font-size:22px; margin-bottom:6px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+    .stat { padding:16px; border-radius:16px; color:#fff; }
+    .stat h3 { font-size:22px; margin-bottom:4px; }
+    .s1 { background:#5b21b6; } .s2 { background:#9d174d; } .s3 { background:#1e3a8a; } .s4 { background:#065f46; }
+    .card { background:#fff; border-radius:16px; padding:14px; margin-bottom:12px; box-shadow:0 2px 8px rgba(0,0,0,.04); }
+    input, select, textarea { width:100%; padding:10px 12px; border:1px solid #ddd6fe; border-radius:12px; margin-bottom:10px; font-size:14px; }
+    .btn-primary { background:var(--p); color:#fff; width:100%; padding:11px; border-radius:12px; font-size:14px; }
+    .row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #f1f5f9; }
+    .row:last-child { border:none; }
+    .done { text-decoration:line-through; color:var(--mut); }
+    .chat-box { height:320px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; padding:8px; background:#f8fafc; border-radius:12px; margin-bottom:10px; }
+    .msg { padding:10px 12px; border-radius:14px; max-width:85%; font-size:14px; line-height:1.45; white-space:pre-wrap; }
+    .msg.user { background:var(--p); color:#fff; align-self:flex-end; }
+    .msg.bot { background:#fff; border:1px solid #e2e8f0; align-self:flex-start; }
+    .out-box { background:#f8fafc; padding:12px; border-radius:12px; margin-top:10px; font-size:14px; line-height:1.5; white-space:pre-wrap; min-height:60px; }
+    nav { position:fixed; bottom:0; left:0; right:0; background:#fff; display:flex; justify-content:space-around; padding:8px 4px; box-shadow:0 -2px 10px rgba(0,0,0,.06); z-index:30; }
+    nav button { background:transparent; color:var(--mut); display:flex; flex-direction:column; align-items:center; gap:3px; font-size:11px; padding:4px 6px; border-radius:10px; }
+    nav button.active { color:var(--p); background:#ede9fe; }
+    .chip-row { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .chip { background:#ede9fe; color:var(--p); padding:6px 10px; border-radius:14px; font-size:12px; }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">💜 Mubin's Gift for Faria</div>
-    <div>
-      <button id="installAppBtn" class="btn-sm" style="display:none; background:#10b981; color:#fff;">⬇ Install</button>
-      <button id="langToggle" class="btn-sm" style="background:#ede9fe; color:#7c3aed;">EN/বাং</button>
-      <button id="loginBtn" class="btn-sm" style="background:#7c3aed; color:#fff;">G Login</button>
+    <div class="top-btns">
+      <button class="btn-lang" id="langBtn">EN/বাং</button>
+      <button class="btn-login" id="loginBtn">G Login</button>
     </div>
   </header>
-  <div id="aiConnectionStatus" class="status-bar">লোড হচ্ছে...</div>
+  <div class="status" id="aiConnectionStatus">লোড হচ্ছে...</div>
 
-  <section id="page-home" class="page active">
-    <div class="hero">
-      <h1 data-bn="আজকের ছোট্ট চেষ্টাই বড় সাফল্য ✨" data-en="Small steps today, big success ✨">আজকের ছোট্ট চেষ্টাই বড় সাফল্য ✨</h1>
-      <p data-bn="তুই পারবি! প্রতিদিন একটু করে এগিয়ে যা।" data-en="You've got this! Keep moving forward daily.">তুই পারবি! প্রতিদিন একটু করে এগিয়ে যা।</p>
-    </div>
-    <div class="grid-2">
-      <div class="stat-box" style="background:#7c3aed;"><div class="stat-num" id="statProgress">০%</div><div data-bn="অগ্রগতি" data-en="Progress">অগ্রগতি</div></div>
-      <div class="stat-box" style="background:#db2777;"><div class="stat-num" id="statDone">০/০</div><div data-bn="সম্পন্ন টাস্ক" data-en="Tasks Done">সম্পন্ন টাস্ক</div></div>
-      <div class="stat-box" style="background:#2563eb;"><div class="stat-num" id="statSyllabus">০</div><div data-bn="সিলেবাস" data-en="Syllabus">সিলেবাস</div></div>
-      <div class="stat-box" style="background:#059669;"><div class="stat-num" id="statNotes">০</div><div data-bn="নোট" data-en="Notes">নোট</div></div>
-    </div>
-    <div class="card"><h2 data-bn="⚡ আজকের পড়া" data-en="⚡ Today's Focus">⚡ আজকের পড়া</h2><div id="homeTodayList"></div></div>
-  </section>
-
-  <section id="page-plan" class="page">
-    <div class="card">
-      <h2 data-bn="🗓 নতুন পড়ার টাস্ক" data-en="🗓 New Study Task">🗓 নতুন পড়ার টাস্ক</h2>
-      <form id="taskForm">
-        <select id="taskSubject"><option>English</option><option>বাংলা</option><option>সাধারণ জ্ঞান</option><option>IQ</option></select>
-        <input type="text" id="taskTitle" placeholder="আজ কী পড়বি?" required />
-        <button type="submit" class="btn-primary" data-bn="＋ টাস্ক যোগ কর" data-en="＋ Add Task">＋ টাস্ক যোগ কর</button>
-      </form>
-    </div>
-    <div class="card"><h2 data-bn="📋 পড়ার তালিকা" data-en="📋 Task List">📋 পড়ার তালিকা</h2><div id="taskList"></div></div>
-  </section>
-
-  <section id="page-syllabus" class="page">
-    <div class="card">
-      <h2 data-bn="📚 সিলেবাস যোগ কর" data-en="📚 Add Syllabus">📚 সিলেবাস যোগ কর</h2>
-      <form id="syllabusForm">
-        <select id="sylSubject"><option>English</option><option>বাংলা</option><option>সাধারণ জ্ঞান</option><option>IQ</option></select>
-        <input type="text" id="sylTopic" placeholder="অধ্যায়ের নাম লিখ..." required />
-        <button type="submit" class="btn-primary" data-bn="যোগ কর" data-en="Add">যোগ কর</button>
-      </form>
-    </div>
-    <div class="card"><h2 data-bn="🎯 সিলেবাস তালিকা" data-en="🎯 Syllabus List">🎯 সিলেবাস তালিকা</h2><div id="syllabusList"></div></div>
-  </section>
-
-  <section id="page-ai" class="page">
-    <div class="card">
-      <h2 data-bn="🤖 AI শিক্ষক" data-en="🤖 AI Teacher">🤖 AI শিক্ষক</h2>
-      <div id="chatMessages"><div class="msg bot">আসসালামু আলাইকুম! 🌟 কোনো প্রশ্ন থাকলে লিখে পাঠাও।</div></div>
-      <form id="chatForm" style="display:flex; gap:6px;">
-        <input type="text" id="chatQuestion" placeholder="প্রশ্ন লিখ..." style="margin:0;" required />
-        <button type="submit" class="btn-primary" style="width:auto; padding:0 16px;">➤</button>
-      </form>
-    </div>
-  </section>
-
-  <section id="page-yt" class="page">
-    <div class="card">
-      <h2 data-bn="▶ YouTube ক্লাস" data-en="▶ YouTube Class">▶ YouTube ক্লাস</h2>
-      <input type="url" id="youtubeUrl" placeholder="YouTube ভিডিওর লিংক দাও..." />
-      <input type="text" id="ytQuestion" placeholder="ভিডিও সম্পর্কে কোনো প্রশ্ন থাকলে লিখ (ঐচ্ছিক)" />
-      <div class="btn-row">
-        <button type="button" id="ytNotes" style="background:#7c3aed;">📚 নোট</button>
-        <button type="button" id="ytQuiz" style="background:#db2777;">🧠 মক টেস্ট</button>
-        <button type="button" id="ytAsk" style="background:#2563eb;">💬 প্রশ্নোত্তর</button>
+  <main>
+    <section id="home" class="page active">
+      <div class="hero">
+        <h2 data-bn="আজকের ছোট্ট চেষ্টাই বড় সাফল্য ✨" data-en="Small steps today, big success ✨">আজকের ছোট্ট চেষ্টাই বড় সাফল্য ✨</h2>
+        <p data-bn="তুমি পারবেই! প্রতিদিন একটু করে এগিয়ে যাও।" data-en="You can do it! Keep moving forward every day.">তুমি পারবেই! প্রতিদিন একটু করে এগিয়ে যাও।</p>
       </div>
-      <div id="ytOutput">লিংক দিয়ে ওপরের বাটনে চাপ দাও।</div>
-    </div>
-  </section>
+      <div class="grid">
+        <div class="stat s1"><h3 id="statPct">0%</h3><span data-bn="অগ্রগতি" data-en="Progress">অগ্রগতি</span></div>
+        <div class="stat s2"><h3 id="statTask">0/0</h3><span data-bn="সম্পন্ন টাস্ক" data-en="Tasks Done">সম্পন্ন টাস্ক</span></div>
+        <div class="stat s3"><h3 id="statSyl">0</h3><span data-bn="সিলেবাস" data-en="Syllabus">সিলেবাস</span></div>
+        <div class="stat s4"><h3 id="statNote">0</h3><span data-bn="নোট" data-en="Notes">নোট</span></div>
+      </div>
+      <div class="card">
+        <h4 style="margin-bottom:8px;">⚡ আজকের পড়া</h4>
+        <div id="homeTasks"><small style="color:#64748b;">প্ল্যান ট্যাবে গিয়ে আজকের পড়ার রুটিন যোগ করো।</small></div>
+      </div>
+    </section>
 
-  <section id="page-notes" class="page">
-    <div class="card">
-      <h2 data-bn="📝 নতুন নোট" data-en="📝 New Note">📝 নতুন নোট</h2>
-      <form id="noteForm">
-        <select id="noteSubject"><option>English</option><option>বাংলা</option><option>সাধারণ জ্ঞান</option><option>IQ</option></select>
-        <textarea id="noteContent" rows="3" placeholder="গুরুত্বপূর্ণ তথ্য লিখে রাখ..." required></textarea>
-        <button type="submit" class="btn-primary" data-bn="নোট সেভ কর" data-en="Save Note">নোট সেভ কর</button>
-      </form>
-    </div>
-    <div class="card"><h2 data-bn="🗂 নোট লাইব্রেরি" data-en="🗂 Note Library">🗂 নোট লাইব্রেরি</h2><div id="notesList"></div></div>
-  </section>
+    <section id="plan" class="page">
+      <div class="card">
+        <h4 style="margin-bottom:10px;">📅 নতুন পড়ার টাস্ক যোগ করো</h4>
+        <input id="taskInput" placeholder="যেমন: DU B-Unit English Grammar শেষ করা" />
+        <button class="btn-primary" id="addTaskBtn">+ টাস্ক যোগ করো</button>
+      </div>
+      <div class="card" id="taskList"></div>
+    </section>
 
-  <nav class="bottom-nav">
-    <button class="nav-item active" data-target="page-home"><span>⌂</span>হোম</button>
-    <button class="nav-item" data-target="page-plan"><span>🗓</span>প্ল্যান</button>
-    <button class="nav-item" data-target="page-syllabus"><span>▤</span>বিষয়</button>
-    <button class="nav-item" data-target="page-ai"><span>✦</span>AI শিক্ষক</button>
-    <button class="nav-item" data-target="page-yt"><span>▶</span>ভিডিও</button>
-    <button class="nav-item" data-target="page-notes"><span>▧</span>নোট</button>
+    <section id="subjects" class="page">
+      <div class="card">
+        <h4 style="margin-bottom:10px;">📚 ভর্তি প্রস্তুতি সিলেবাস</h4>
+        <input id="sylInput" placeholder="অধ্যায় বা টপিকের নাম লিখো..." />
+        <button class="btn-primary" id="addSylBtn">+ অধ্যায় যোগ করো</button>
+      </div>
+      <div class="card" id="sylList"></div>
+    </section>
+
+    <section id="ai" class="page">
+      <div class="card">
+        <h4 style="margin-bottom:8px;">🎓 বিশ্ববিদ্যালয় মক টেস্ট ও AI শিক্ষক</h4>
+        <div class="chip-row">
+          <button type="button" class="chip uni-btn" data-q="ঢাকা বিশ্ববিদ্যালয় (DU) ভর্তি পরীক্ষার স্ট্যান্ডার্ড অনুযায়ী বাংলা, ইংরেজি ও সাধারণ জ্ঞান থেকে ৫টি গুরুত্বপূর্ণ MCQ ও উত্তর দাও।">DU মক টেস্ট</button>
+          <button type="button" class="chip uni-btn" data-q="রাজশাহী ও চট্টগ্রাম বিশ্ববিদ্যালয় (RU & CU) ভর্তি পরীক্ষার আদলে ৫টি MCQ ও ব্যাখ্যা দাও।">RU / CU টেস্ট</button>
+          <button type="button" class="chip uni-btn" data-q="SUST, BUP, জগন্নাথ (JnU) ও গুচ্ছ (GST) ভর্তি পরীক্ষার বিগত বছরের প্রশ্নের ধরনে ৫টি MCQ ও উত্তর দাও।">GST / BUP / JnU</button>
+        </div>
+        <div class="chat-box" id="chatMessages">
+          <div class="msg bot">হ্যালো ফারিয়া! 👋 যেকোনো বিষয়ের প্রশ্ন করো অথবা ওপরের বাটনে চেপে DU, RU, CU, SUST, BUP, JnU ও GST ভর্তি পরীক্ষার মক টেস্ট দাও।</div>
+        </div>
+        <form id="chatForm">
+          <input id="chatQuestion" placeholder="তোমার প্রশ্ন বা কোন ইউনিটের মক টেস্ট চাও লিখো..." />
+          <button type="submit" class="btn-primary">উত্তর / মক টেস্ট তৈরি করো</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="video" class="page">
+      <div class="card">
+        <h4 style="margin-bottom:10px;">▶ YouTube ক্লাস নোট ও কুইজ</h4>
+        <input id="youtubeUrl" placeholder="YouTube ক্লাসের লিংক পেস্ট করো..." />
+        <input id="ytQuestion" placeholder="ভিডিও সম্পর্কে কোনো প্রশ্ন থাকলে লিখো (ঐচ্ছিক)" />
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn-primary" id="ytNotes">নোট বানাও</button>
+          <button type="button" class="btn-primary" id="ytQuiz" style="background:#db2777;">MCQ কুইজ</button>
+          <button type="button" class="btn-primary" id="ytAsk" style="background:#059669;">প্রশ্ন উত্তর</button>
+        </div>
+        <div class="out-box" id="ytOutput">এখানে ভিডিওর নোট ও কুইজ দেখাবে...</div>
+      </div>
+    </section>
+
+    <section id="notes" class="page">
+      <div class="card">
+        <h4 style="margin-bottom:10px;">📝 গুরুত্বপূর্ণ নোট সেভ করো</h4>
+        <input id="noteTitle" placeholder="নোটের শিরোনাম..." />
+        <textarea id="noteBody" rows="3" placeholder="বিস্তারিত নোট লিখো..."></textarea>
+        <button class="btn-primary" id="addNoteBtn">নোট সেভ করো</button>
+      </div>
+      <div id="noteList"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="active" data-tab="home">🏠<span>হোম</span></button>
+    <button data-tab="plan">📅<span>প্ল্যান</span></button>
+    <button data-tab="subjects">📚<span>বিষয়</span></button>
+    <button data-tab="ai">✦<span>AI শিক্ষক</span></button>
+    <button data-tab="video">▶<span>ভিডিও</span></button>
+    <button data-tab="notes">📝<span>নোট</span></button>
   </nav>
 
-  <script type="module" src="./backend-client.js"></script>
   <script>
-    document.querySelectorAll(".nav-item").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".nav-item, .page").forEach(el => el.classList.remove("active"));
+    let lang = "bn";
+    const getData = k => JSON.parse(localStorage.getItem("adm_v3_" + k) || "[]");
+    const setData = (k, v) => { localStorage.setItem("adm_v3_" + k, JSON.stringify(v)); if (window.saveCloud) window.saveCloud(); renderAll(); };
+
+    document.querySelectorAll("nav button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
         btn.classList.add("active");
-        document.getElementById(btn.dataset.target).classList.add("active");
-      };
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
     });
 
-    let lang = "bn";
-    document.getElementById("langToggle").onclick = () => {
+    document.getElementById("langBtn").addEventListener("click", () => {
       lang = lang === "bn" ? "en" : "bn";
-      document.querySelectorAll("[data-bn]").forEach(el => el.textContent = el.getAttribute("data-" + lang));
+      document.querySelectorAll("[data-bn]").forEach(el => { el.textContent = el.dataset[lang]; });
+    });
+
+    document.querySelectorAll(".uni-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("chatQuestion").value = btn.dataset.q;
+        document.getElementById("chatForm").dispatchEvent(new Event("submit"));
+      });
+    });
+
+    document.getElementById("addTaskBtn").addEventListener("click", () => {
+          const inp = document.getElementById("taskInput");
+      if (!inp.value.trim()) return;
+      const list = getData("tasks");
+      list.push({ text: inp.value.trim(), done: false });
+      inp.value = "";
+      setData("tasks", list);
+    });
+
+    document.getElementById("addSylBtn").addEventListener("click", () => {
+      const inp = document.getElementById("sylInput");
+      if (!inp.value.trim()) return;
+      const list = getData("syllabus");
+      list.push({ text: inp.value.trim(), done: false });
+      inp.value = "";
+      setData("syllabus", list);
+    });
+
+    document.getElementById("addNoteBtn").addEventListener("click", () => {
+      const t = document.getElementById("noteTitle"), b = document.getElementById("noteBody");
+      if (!t.value.trim() && !b.value.trim()) return;
+      const list = getData("notes");
+      list.unshift({ title: t.value.trim() || "নোট", body: b.value.trim() });
+      t.value = ""; b.value = "";
+      setData("notes", list);
+    });
+
+    window.toggleItem = (key, idx) => {
+      const list = getData(key);
+      list[idx].done = !list[idx].done;
+      setData(key, list);
     };
 
-    const getStore = k => JSON.parse(localStorage.getItem("adm_v3_" + k) || "[]");
-    const setStore = (k, v) => {
-      localStorage.setItem("adm_v3_" + k, JSON.stringify(v));
-      renderAll();
-      if (window.saveCloud) window.saveCloud();
+    window.delItem = (key, idx) => {
+      const list = getData(key);
+      list.splice(idx, 1);
+      setData(key, list);
     };
 
-    
+    window.renderAll = function () {
+      const tasks = getData("tasks"), syl = getData("syllabus"), notes = getData("notes");
+      const doneT = tasks.filter(x => x.done).length;
+      const pct = tasks.length ? Math.round((doneT / tasks.length) * 100) : 0;
+      document.getElementById("statPct").textContent = pct + "%";
+      document.getElementById("statTask").textContent = doneT + "/" + tasks.length;
+      document.getElementById("statSyl").textContent = syl.length;
+      document.getElementById("statNote").textContent = notes.length;
+
+      document.getElementById("homeTasks").innerHTML = tasks.length
+        ? tasks.slice(0, 4).map(t => `<div class="row"><span class="${t.done ? 'done' : ''}">${t.done ? '✅' : '⬜'} ${t.text}</span></div>`).join("")
+        : 'প্ল্যান ট্যাবে গিয়ে আজকের পড়ার রুটিন যোগ করো।';
+
+      document.getElementById("taskList").innerHTML = tasks.map((t, i) =>
+        `<div class="row"><span onclick="toggleItem('tasks',${i})" class="${t.done ? 'done' : ''}" style="cursor:pointer;">${t.done ? '✅' : '⬜'} ${t.text}</span><button onclick="delItem('tasks',${i})" style="background:#fee2e2;color:#b91c1c;">✕</button></div>`
+      ).join("") || "কোনো টাস্ক নেই";
+
+      document.getElementById("sylList").innerHTML = syl.map((s, i) =>
+        `<div class="row"><span onclick="toggleItem('syllabus',${i})" class="${s.done ? 'done' : ''}" style="cursor:pointer;">${s.done ? '✅' : '⬜'} ${s.text}</span><button onclick="delItem('syllabus',${i})" style="background:#fee2e2;color:#b91c1c;">✕</button></div>`
+      ).join("") || "কোনো অধ্যায় নেই";
+
+      document.getElementById("noteList").innerHTML = notes.map((n, i) =>
+        `<div class="card"><div style="display:flex;justify-content:space-between;"><b>${n.title}</b><button onclick="delItem('notes',${i})" style="background:#fee2e2;color:#b91c1c;">✕</button></div><p style="margin-top:6px;font-size:14px;white-space:pre-wrap;">${n.body}</p></div>`
+      ).join("");
+    };
+
+    renderAll();
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+  </script>
+  <script type="module" src="./backend-client.js"></script>
+</body>
+</html>
