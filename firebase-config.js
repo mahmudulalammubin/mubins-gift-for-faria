@@ -1,8 +1,8 @@
 export const firebaseConfig = {
-  apiKey: "PASTE_FIREBASE_WEB_API_KEY",
-  authDomain: "YOUR_PROJECT_https://firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  appId: "PASTE_FIREBASE_APP_ID"
+  apiKey: "AIzaSyBL3Al_YbCQZZvCjKzfoaldfNCNXJpgVI8",
+  authDomain: "mubins-gift-faria" + ".firebaseapp.com",
+  projectId: "mubins-gift-faria",
+  appId: "1:155494721335:web:375c0df800eb5b6f975cb2"
 };
 
-export const AI_API_URL = "PASTE_WORKER_HTTPS_URL";
+export const AI_API_URL = "https://jolly-heart-927d." + "mubinmahmudulalam.workers.dev";
